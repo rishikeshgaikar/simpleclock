@@ -1,454 +1,742 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="HandheldFriendly" content="true">
-  <meta name="MobileOptimized" content="width">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="theme-color" content="#000000">
-  <title>Clock</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: #000000;
-      color: #f2f2f2;
-      overflow: hidden;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री स्वामी समर्थ - पारायण अध्याय संदेश</title>
+    <!-- PWA & Mobile Home Screen Metadata -->
+    <meta name="theme-color" content="#EA580C">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="स्वामी पारायण">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari for crisp, senior-friendly Marathi text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    body {
-      display: table;
-      font-family: "Droid Sans", "Roboto", "Helvetica Neue", Arial, sans-serif;
-      -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-    }
-
-    .stage {
-      display: table-cell;
-      width: 100%;
-      height: 100%;
-      vertical-align: middle;
-      text-align: center;
-      padding: 4% 3%;
-    }
-
-    .time {
-      margin: 0;
-      font-weight: normal;
-      font-size: 26vw;
-      line-height: 1;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-
-    .ampm {
-      display: inline-block;
-      margin-left: 0.12em;
-      font-size: 0.22em;
-      letter-spacing: 0.12em;
-      color: #c8c8c8;
-      vertical-align: 1.35em;
-    }
-
-    .date {
-      margin: 3.2vh 0 0;
-      font-size: 4.2vw;
-      line-height: 1.2;
-      color: #a3a3a3;
-    }
-
-    .tz {
-      margin: 1vh 0 0;
-      font-size: 3.2vw;
-      line-height: 1.3;
-      color: #7a7a7a;
-    }
-
-    .hint {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 8px;
-      margin: 0;
-      font-size: 12px;
-      color: #555555;
-      text-align: center;
-    }
-
-    .hint.hidden {
-      display: none;
-    }
-
-
-    .keep-awake {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .keep-awake::-webkit-media-controls,
-    .keep-awake::-webkit-media-controls-enclosure,
-    .keep-awake::-webkit-media-controls-panel {
-      display: none !important;
-      -webkit-appearance: none;
-    }
-
-    @media screen and (orientation: landscape) {
-      .time {
-        font-size: 32vh;
-      }
-
-      .date {
-        margin-top: 2vh;
-        font-size: 4.6vh;
-      }
-
-      .tz {
-        font-size: 3.4vh;
-      }
-    }
-
-    @media screen and (orientation: landscape) and (max-height: 420px) {
-      .time {
-        font-size: 28vh;
-      }
-
-      .date {
-        margin-top: 6vh;
-        font-size: 4.2vh;
-      }
-
-      .tz {
-        margin-top: 1vh;
-        font-size: 3.2vh;
-      }
-
-      .hint {
-        display: none;
-      }
-    }
-
-    @media screen and (orientation: portrait) and (min-width: 700px) {
-      .time {
-        font-size: 18vw;
-      }
-
-      .date {
-        font-size: 3vw;
-      }
-
-      .tz {
-        font-size: 2.4vw;
-      }
-    }
-  </style>
+    <!-- Custom Devotional Marathi Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        bhakti: {
+                            cream: '#FFFBF2',
+                            sandal: '#FEF3C7',
+                            gold: '#FDE68A',
+                            saffron: '#EA580C',
+                            bhagwa: '#F97316',
+                            kumkum: '#9A3412',
+                            dark: '#7C2D12',
+                        },
+                        wa: {
+                            green: '#25D366',
+                            dark: '#16A34A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-  <div class="stage">
-    <h1 class="time"><span id="time">--:--</span><span id="ampm" class="ampm"></span></h1>
-    <p id="date" class="date"></p>
-    <p id="tz" class="tz"></p>
-  </div>
-  <p id="hint" class="hint">Tap for fullscreen</p>
-  <script>
-    (function () {
-      var timeEl = document.getElementById("time");
-      var ampmEl = document.getElementById("ampm");
-      var dateEl = document.getElementById("date");
-      var tzEl = document.getElementById("tz");
-      var hintEl = document.getElementById("hint");
-      var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+<body class="bg-bhakti-cream text-stone-800 font-sans antialiased min-h-screen flex flex-col selection:bg-orange-200 selection:text-bhakti-dark">
 
-      function pad(n) {
-        return (n < 10 ? "0" : "") + n;
-      }
+    <!-- Top Devotional Header -->
+    <header class="bg-gradient-to-r from-bhakti-kumkum via-bhakti-saffron to-bhakti-bhagwa text-white shadow-md border-b-2 border-bhakti-gold sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+                <!-- Shri Swami Samarth App Icon -->
+                <div class="flex items-center justify-center w-[52px] h-[52px] sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-200 via-orange-500 to-bhakti-kumkum p-0.5 shadow-md shrink-0">
+                    <img src="icons/icon-192.png" alt="श्री स्वामी समर्थ" width="52" height="52" class="block w-full h-full object-cover rounded-[14px]">
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-lg sm:text-2xl font-bold tracking-wide leading-snug drop-shadow-sm truncate">
+                        🌹 श्री स्वामी समर्थ 🌹
+                    </h1>
+                    <p class="text-xs sm:text-sm text-amber-100 font-medium leading-snug mt-0.5">
+                        पारायण अध्याय संदेश
+                    </p>
+                </div>
+            </div>
 
-      function setText(el, value) {
-        if (el.firstChild) {
-          el.firstChild.nodeValue = value;
-        } else {
-          el.appendChild(document.createTextNode(value));
-        }
-      }
+            <!-- Install App Button (PWA) -->
+            <button id="installAppBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-bhakti-gold/70 text-white text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0" aria-label="ॲप इन्स्टॉल करा">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                <span>ॲप इन्स्टॉल करा</span>
+            </button>
+        </div>
+    </header>
 
-      function timezoneLabel(date) {
-        var name = "";
-        try {
-          if (window.Intl && Intl.DateTimeFormat) {
-            var options = Intl.DateTimeFormat().resolvedOptions();
-            if (options && options.timeZone) {
-              name = String(options.timeZone).replace(/_/g, " ");
+    <!-- Main Content -->
+    <main id="mainContent" class="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 pb-8 space-y-6">
+
+        <!-- 1 to 100 Adhyay Number Grid (अध्याय १ ते १००) -->
+        <section aria-label="अध्याय १ ते १०० यादी">
+            <div id="numberGrid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2.5 sm:gap-3">
+                <!-- 1 to 100 buttons rendered via JS -->
+            </div>
+        </section>
+
+        <!-- Collapsible Settings (hidden by default) -->
+        <details id="settingsPanel" class="group bg-white rounded-2xl shadow-sm border-2 border-bhakti-gold overflow-hidden">
+            <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none px-4 py-3.5 bg-amber-50/70 hover:bg-amber-100/70 flex items-center justify-between gap-3 text-base font-bold text-bhakti-kumkum transition-colors">
+                <span class="flex items-center gap-2">
+                    <span aria-hidden="true">⚙️</span>
+                    <span>संदेश सेटिंग्ज</span>
+                </span>
+                <svg class="w-5 h-5 shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </summary>
+            <div class="p-3 sm:p-4 space-y-5 bg-bhakti-cream border-t border-bhakti-gold/60">
+                <!-- Customizable Message Template Card (संदेश नमुना) -->
+                <section class="bg-white rounded-2xl shadow-sm border-2 border-bhakti-gold overflow-hidden">
+                    <div class="px-4 py-3.5 bg-amber-50/70 flex items-center justify-between gap-3 border-b border-bhakti-gold/60">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg" aria-hidden="true">📜</span>
+                            <h2 class="text-base sm:text-lg font-bold text-bhakti-kumkum">संदेश नमुना</h2>
+                        </div>
+                        <button id="toggleTemplateBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-orange-300 text-bhakti-saffron hover:bg-orange-50 active:scale-95 text-sm font-bold shadow-sm transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                            </svg>
+                            <span id="templateBtnText">संदेश बदला</span>
+                        </button>
+                    </div>
+
+                    <!-- Current Template Read-Only Summary -->
+                    <div id="templateSummary" class="px-4 py-3.5 bg-white">
+                        <p id="currentTemplateDisplay" class="text-base text-stone-800 font-medium leading-relaxed whitespace-pre-line bg-bhakti-cream px-3.5 py-2.5 rounded-xl border border-amber-200/80"></p>
+                    </div>
+
+                    <!-- Expandable Template Editor -->
+                    <div id="templateEditorBody" class="hidden px-4 py-4 bg-amber-50/40 space-y-4">
+                        <!-- Quick Name Editor (स्वामी सेवेकरी नाव) -->
+                        <div>
+                            <label for="sevakariNameInput" class="block text-sm font-bold text-bhakti-kumkum mb-1.5">
+                                स्वामी सेवेकरी नाव:
+                            </label>
+                            <input type="text" id="sevakariNameInput" placeholder="उदा. लीलावती गायकर" class="w-full rounded-xl border-2 border-amber-300 bg-white px-3.5 py-2.5 text-base font-medium text-stone-800 focus:border-bhakti-saffron focus:ring-2 focus:ring-orange-200 focus:outline-none transition-all">
+                        </div>
+
+                        <!-- Template Textarea -->
+                        <div>
+                            <label for="templateInput" class="block text-sm font-bold text-stone-700 mb-1.5">
+                                संपूर्ण संदेश येथे बदला (अध्याय क्रमांकासाठी <code class="bg-white border border-amber-300 text-bhakti-saffron px-1.5 py-0.5 rounded font-mono text-xs">{number}</code> वापरा):
+                            </label>
+                            <textarea id="templateInput" rows="5" class="w-full rounded-xl border-2 border-amber-300 bg-white px-3.5 py-3 text-base text-stone-800 focus:border-bhakti-saffron focus:ring-2 focus:ring-orange-200 focus:outline-none transition-all leading-relaxed"></textarea>
+                        </div>
+
+                        <!-- Numeral Style Toggle (English vs Marathi Digits) -->
+                        <div>
+                            <p class="text-sm font-bold text-stone-700 mb-2">संदेशातील अंकांची भाषा:</p>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button id="numStyleEnglish" type="button" class="px-3 py-2.5 rounded-xl text-sm sm:text-base font-bold border-2 transition-all">
+                                    इंग्रजी अंक (33)
+                                </button>
+                                <button id="numStyleMarathi" type="button" class="px-3 py-2.5 rounded-xl text-sm sm:text-base font-bold border-2 transition-all">
+                                    मराठी अंक (३३)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Save & Reset Actions -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <button id="resetTemplateBtn" type="button" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-600 hover:text-bhakti-kumkum hover:bg-amber-100/70 transition-colors">
+                                मूळ संदेश
+                            </button>
+                            <button id="saveTemplateBtn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-bhakti-saffron hover:bg-bhakti-kumkum active:scale-95 text-white font-bold text-base shadow-sm transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>जतन करा</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <div>
+                    <!-- Simple Mode Toggle (आधी संदेश पहा / थेट WhatsApp वर पाठवा) -->
+                    <p class="text-sm font-bold text-bhakti-kumkum mb-2">संदेश पाठवण्याची पद्धत:</p>
+                    <section aria-label="संदेश पाठवण्याची पद्धत" class="bg-white p-1.5 rounded-2xl border-2 border-bhakti-gold shadow-sm grid grid-cols-2 gap-1.5">
+                        <button id="modePreviewBtn" type="button" class="py-3 px-2 sm:px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 text-center leading-tight">
+                            <span>👁️</span>
+                            <span>आधी संदेश पहा</span>
+                        </button>
+                        <button id="modeDirectBtn" type="button" class="py-3 px-2 sm:px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-1.5 text-center leading-tight">
+                            <span>⚡</span>
+                            <span>थेट WhatsApp वर पाठवा</span>
+                        </button>
+                    </section>
+                </div>
+            </div>
+        </details>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div id="actionBar" class="fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-bhakti-saffron shadow-[0_-10px_35px_rgba(124,45,18,0.16)] transition-transform duration-300 translate-y-full">
+        <div class="max-w-4xl mx-auto px-4 py-3.5 space-y-3">
+            <!-- Top Row: Selected Adhyay Badge & Close -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span id="selectedBadge" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-orange-100 text-bhakti-kumkum border border-orange-300">
+                        अध्याय क्र. १
+                    </span>
+                    <span class="text-xs sm:text-sm font-medium text-stone-500">संदेश तपासा किंवा बदला</span>
+                </div>
+                <button id="closeActionBarBtn" type="button" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors" aria-label="बंद करा">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Live Editable Marathi Message Preview -->
+            <textarea id="generatedMessage" rows="5" class="w-full rounded-xl border-2 border-amber-300 bg-bhakti-cream px-3.5 py-2.5 text-sm sm:text-base font-medium text-stone-900 focus:bg-white focus:border-bhakti-saffron focus:ring-2 focus:ring-orange-200 focus:outline-none transition-all resize-none leading-relaxed"></textarea>
+
+            <!-- Large Side-by-Side Action Buttons -->
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Copy Button -->
+                <button id="copyBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl border-2 border-orange-300 bg-amber-50 hover:bg-orange-100 active:scale-[0.98] text-bhakti-kumkum font-bold text-base shadow-sm transition-all">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                    <span>कॉपी करा</span>
+                </button>
+
+                <!-- Share on WhatsApp Button -->
+                <button id="whatsappBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-wa-dark hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-base shadow-md shadow-emerald-600/25 transition-all">
+                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2.016 1.422-.531.078-1.219.109-1.969-.125-.453-.141-1.047-.344-1.797-.672-3.172-1.375-5.234-4.578-5.391-4.797-.156-.219-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.297-.313.641-.391.859-.391.219 0 .438.016.625.016.203 0 .469-.078.734.563.281.672.953 2.313 1.031 2.484.078.172.141.375.031.594-.109.219-.172.359-.328.547-.172.188-.344.422-.5.563-.172.156-.344.328-.141.672.203.344.891 1.469 1.906 2.375 1.313 1.172 2.422 1.531 2.766 1.703.344.172.547.141.75-.094.203-.234.875-1.016 1.109-1.359.234-.344.469-.297.781-.172.328.125 2.047.969 2.391 1.141.359.172.594.266.672.406.094.141.094.828-.156 1.531z"/>
+                    </svg>
+                    <span>WhatsApp वर पाठवा</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marathi PWA Install Guide Modal -->
+    <div id="installModal" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+        <div class="bg-white rounded-3xl border-2 border-bhakti-gold shadow-2xl max-w-sm w-full p-6 space-y-4">
+            <div class="text-center space-y-1.5">
+                <h3 id="installModalTitle" class="text-lg font-bold text-bhakti-kumkum">
+                    मोबाईलवर ॲप कसे इन्स्टॉल करावे?
+                </h3>
+                <p class="text-xs text-stone-500">होम स्क्रीनवर श्री स्वामी समर्थ आयकॉन दिसेल</p>
+            </div>
+            <div class="space-y-3 text-sm text-stone-700 bg-bhakti-cream p-4 rounded-2xl border border-amber-200">
+                <div>
+                    <p class="font-bold text-bhakti-kumkum">📱 Android (Chrome):</p>
+                    <p class="mt-0.5 leading-relaxed">वरच्या उजव्या कोपऱ्यातील <strong>⋮ (तीन ठिपके)</strong> वर टच करा → <strong>"Add to Home screen"</strong> किंवा <strong>"Install app"</strong> निवडा.</p>
+                </div>
+                <div class="border-t border-amber-200 pt-2.5">
+                    <p class="font-bold text-bhakti-kumkum">🍎 iPhone (Safari):</p>
+                    <p class="mt-0.5 leading-relaxed">खालच्या <strong>Share (⬆️)</strong> बटनावर टच करा → <strong>"Add to Home Screen"</strong> निवडा.</p>
+                </div>
+            </div>
+            <button id="closeInstallModalBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-bhakti-saffron hover:bg-bhakti-kumkum text-white font-bold text-base shadow-sm transition-colors">
+                समजले, बंद करा
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200">
+        <div class="bg-bhakti-dark text-white text-sm sm:text-base font-bold px-5 py-3 rounded-full shadow-xl border border-bhakti-gold/60 flex items-center gap-2 whitespace-nowrap">
+            <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="toastMessage">संदेश कॉपी झाला!</span>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        (function () {
+            'use strict';
+
+            // Constants & Fresh LocalStorage Keys (swami_parayan_v2)
+            const DEFAULT_NAME = "लीलावती गायकर";
+            const DEFAULT_TEMPLATE = `🌹 श्री स्वामी समर्थ🌹\nस्वामी सेवेकरी नाव :- ${DEFAULT_NAME}\nअध्याय नंबर :- {number}\nस्वामींनी सेवा पूर्ण करून घेतली.\n|| भिऊ नकोस मी तुझ्या पाठीशी आहे ||`;
+            const STORAGE_KEYS = {
+                TEMPLATE: 'swami_parayan_v2_template',
+                NUM_STYLE: 'swami_parayan_v2_num_style', // 'en' or 'mr'
+                MODE: 'swami_parayan_v2_mode'            // 'preview' or 'direct'
+            };
+
+            const MARATHI_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+
+            // Application State
+            let currentTemplate = DEFAULT_TEMPLATE;
+            let numeralStyle = 'en'; // 'en' (English, e.g. 33) default, or 'mr' (Marathi, e.g. ३३)
+            let sendMode = 'preview'; // 'preview' or 'direct'
+            let selectedNumber = null;
+            let toastTimer = null;
+
+            // DOM Elements
+            const toggleTemplateBtn = document.getElementById('toggleTemplateBtn');
+            const templateBtnText = document.getElementById('templateBtnText');
+            const templateSummary = document.getElementById('templateSummary');
+            const currentTemplateDisplay = document.getElementById('currentTemplateDisplay');
+            const templateEditorBody = document.getElementById('templateEditorBody');
+            const sevakariNameInput = document.getElementById('sevakariNameInput');
+            const templateInput = document.getElementById('templateInput');
+            const numStyleMarathi = document.getElementById('numStyleMarathi');
+            const numStyleEnglish = document.getElementById('numStyleEnglish');
+            const resetTemplateBtn = document.getElementById('resetTemplateBtn');
+            const saveTemplateBtn = document.getElementById('saveTemplateBtn');
+            const modePreviewBtn = document.getElementById('modePreviewBtn');
+            const modeDirectBtn = document.getElementById('modeDirectBtn');
+            const mainContent = document.getElementById('mainContent');
+            const numberGrid = document.getElementById('numberGrid');
+            const actionBar = document.getElementById('actionBar');
+            const selectedBadge = document.getElementById('selectedBadge');
+            const closeActionBarBtn = document.getElementById('closeActionBarBtn');
+            const generatedMessage = document.getElementById('generatedMessage');
+            const copyBtn = document.getElementById('copyBtn');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const installAppBtn = document.getElementById('installAppBtn');
+            const installModal = document.getElementById('installModal');
+            const closeInstallModalBtn = document.getElementById('closeInstallModalBtn');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            let deferredInstallPrompt = null;
+
+            /**
+             * Convert English digits to Marathi (Devanagari) digits
+             */
+            function toMarathiDigits(num) {
+                return String(num).replace(/\d/g, (d) => MARATHI_DIGITS[Number(d)]);
             }
-          }
-        } catch (err) {}
 
-        var offset = -date.getTimezoneOffset();
-        var sign = offset >= 0 ? "+" : "-";
-        var abs = Math.abs(offset);
-        var gmt = "GMT" + sign + pad(Math.floor(abs / 60)) + ":" + pad(abs % 60);
-        return name ? name + "  ·  " + gmt : gmt;
-      }
-
-      function render() {
-        var now = new Date();
-        var hours = now.getHours();
-        var ampm = hours >= 12 ? "PM" : "AM";
-        var hour12 = hours % 12;
-        if (hour12 === 0) {
-          hour12 = 12;
-        }
-
-        setText(timeEl, pad(hour12) + ":" + pad(now.getMinutes()));
-        setText(ampmEl, ampm);
-        setText(dateEl, days[now.getDay()] + ", " + now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear());
-        setText(tzEl, timezoneLabel(now));
-      }
-
-      function hideHint() {
-        if (hintEl) {
-          hintEl.className = "hint hidden";
-        }
-      }
-
-      function enterFullscreen() {
-        keepAwake(true);
-        var root = document.documentElement;
-        var request = root.requestFullscreen ||
-          root.webkitRequestFullscreen ||
-          root.webkitRequestFullScreen ||
-          root.mozRequestFullScreen ||
-          root.msRequestFullscreen;
-
-        if (request) {
-          try {
-            request.call(root);
-          } catch (err) {}
-        }
-
-        try {
-          if (screen.orientation && screen.orientation.lock) {
-            var locked = screen.orientation.lock("landscape");
-            if (locked && locked["catch"]) {
-              locked["catch"](function () {});
+            /**
+             * Format Adhyay number based on user's selected numeral style
+             */
+            function formatNumber(num) {
+                return numeralStyle === 'mr' ? toMarathiDigits(num) : String(num);
             }
-          }
-        } catch (err2) {}
 
-        hideHint();
-      }
+            /**
+             * Extract Swami Sevakari name from the current template if present
+             */
+            function extractNameFromTemplate(template) {
+                const match = template.match(/स्वामी सेवेकरी नाव\s*:-\s*(.+)/);
+                return match ? match[1].trim() : DEFAULT_NAME;
+            }
 
+            /**
+             * Generate the final WhatsApp message for a given Adhyay number
+             */
+            function buildMessage(num) {
+                const formatted = formatNumber(num);
+                if (currentTemplate.includes('{number}')) {
+                    return currentTemplate.replace(/\{number\}/g, formatted);
+                }
+                return `${currentTemplate}\nअध्याय नंबर :- ${formatted}`;
+            }
 
-      var wakeLock = null;
-      var wantsAwake = false;
-      var wakeLockPending = false;
-      var keepAwakeVideo = null;
-      var releaseTimer = null;
-      var retryTimer = null;
-      var videoResumeTimer = null;
-      var silentVideoUrl = "data:video/mp4;base64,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";
+            /**
+             * Display a temporary toast notification
+             */
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.remove('opacity-0', '-translate-y-2');
+                toast.classList.add('opacity-100', 'translate-y-0');
 
-      function isSafariFamily() {
-        var ua = navigator.userAgent || "";
-        var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-        var vendor = navigator.vendor || "";
-        var safari = vendor.indexOf("Apple") !== -1 &&
-          ua.indexOf("Safari") !== -1 &&
-          ua.indexOf("Chrome") === -1 &&
-          ua.indexOf("CriOS") === -1 &&
-          ua.indexOf("Edg") === -1 &&
-          ua.indexOf("OPR") === -1 &&
-          ua.indexOf("FxiOS") === -1;
-        return iOS || safari;
-      }
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', '-translate-y-2');
+                }, 2600);
+            }
 
-      function pageIsActive() {
-        return document.visibilityState === "visible" && document.hasFocus();
-      }
+            /**
+             * Copy text to clipboard reliably (works inside iframes and mobile browsers)
+             */
+            function copyTextToClipboard(text) {
+                try {
+                    const tempTextArea = document.createElement('textarea');
+                    tempTextArea.value = text;
+                    tempTextArea.setAttribute('readonly', '');
+                    tempTextArea.style.position = 'fixed';
+                    tempTextArea.style.opacity = '0';
+                    document.body.appendChild(tempTextArea);
+                    tempTextArea.select();
+                    tempTextArea.setSelectionRange(0, 99999);
+                    const success = document.execCommand('copy');
+                    document.body.removeChild(tempTextArea);
+                    return success;
+                } catch (err) {
+                    console.warn('Clipboard copy failed:', err);
+                    return false;
+                }
+            }
 
-      function ensureKeepAwakeVideo() {
-        if (keepAwakeVideo) return keepAwakeVideo;
-        keepAwakeVideo = document.createElement("video");
-        keepAwakeVideo.className = "keep-awake";
-        keepAwakeVideo.setAttribute("playsinline", "");
-        keepAwakeVideo.setAttribute("webkit-playsinline", "");
-        keepAwakeVideo.setAttribute("muted", "");
-        keepAwakeVideo.setAttribute("loop", "");
-        keepAwakeVideo.setAttribute("disablepictureinpicture", "");
-        keepAwakeVideo.setAttribute("disableremoteplayback", "");
-        keepAwakeVideo.setAttribute("aria-hidden", "true");
-        keepAwakeVideo.muted = true;
-        keepAwakeVideo.defaultMuted = true;
-        keepAwakeVideo.loop = true;
-        keepAwakeVideo.playsInline = true;
-        keepAwakeVideo.controls = false;
-        keepAwakeVideo.volume = 0;
-        keepAwakeVideo.src = silentVideoUrl;
-        keepAwakeVideo.addEventListener("timeupdate", function () {
-          if (keepAwakeVideo.currentTime > 0.5) {
-            try {
-              keepAwakeVideo.currentTime = 0.01;
-            } catch (err) {}
-          }
-        });
-        keepAwakeVideo.addEventListener("pause", function () {
-          if (!wantsAwake || !pageIsActive() || videoResumeTimer) return;
-          videoResumeTimer = setTimeout(function () {
-            videoResumeTimer = null;
-            if (!wantsAwake || !pageIsActive() || !keepAwakeVideo.paused) return;
-            var pending = keepAwakeVideo.play();
-            if (pending && pending.catch) pending.catch(function () {});
-          }, 300);
-        });
-        keepAwakeVideo.addEventListener("ended", function () {
-          if (wantsAwake && pageIsActive()) {
-            try {
-              keepAwakeVideo.currentTime = 0.01;
-            } catch (err2) {}
-            var pending = keepAwakeVideo.play();
-            if (pending && pending.catch) pending.catch(function () {});
-          }
-        });
-        document.body.appendChild(keepAwakeVideo);
-        return keepAwakeVideo;
-      }
+            /**
+             * Open WhatsApp with the encoded Marathi message
+             */
+            function shareOnWhatsApp(message) {
+                const encoded = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/?text=${encoded}`;
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            }
 
-      function playKeepAwakeVideo() {
-        var video = ensureKeepAwakeVideo();
-        var pending = video.play();
-        if (pending && pending.catch) pending.catch(function () {});
-      }
+            /**
+             * Update template preview text and numeral style buttons
+             */
+            function updateTemplateUI() {
+                currentTemplateDisplay.textContent = buildMessage(33);
+                templateInput.value = currentTemplate;
+                sevakariNameInput.value = extractNameFromTemplate(currentTemplate);
 
-      function pauseKeepAwakeVideo() {
-        if (keepAwakeVideo && !keepAwakeVideo.paused) {
-          keepAwakeVideo.pause();
-        }
-      }
+                const activeClasses = ['bg-bhakti-saffron', 'text-white', 'border-bhakti-saffron', 'shadow-sm'];
+                const inactiveClasses = ['bg-white', 'text-stone-700', 'border-amber-300', 'hover:bg-amber-50'];
 
-      function scheduleWakeRetry() {
-        if (retryTimer || !wantsAwake) return;
-        retryTimer = setTimeout(function () {
-          retryTimer = null;
-          holdWakeLock(false);
-        }, 1000);
-      }
+                if (numeralStyle === 'mr') {
+                    numStyleMarathi.classList.add(...activeClasses);
+                    numStyleMarathi.classList.remove(...inactiveClasses);
+                    numStyleEnglish.classList.remove(...activeClasses);
+                    numStyleEnglish.classList.add(...inactiveClasses);
+                } else {
+                    numStyleEnglish.classList.add(...activeClasses);
+                    numStyleEnglish.classList.remove(...inactiveClasses);
+                    numStyleMarathi.classList.remove(...activeClasses);
+                    numStyleMarathi.classList.add(...inactiveClasses);
+                }
 
-      function holdWakeLock(fromGesture) {
-        var active = document.visibilityState === "visible" && (fromGesture || document.hasFocus());
-        if (!wantsAwake || !active) return;
+                if (selectedNumber !== null) {
+                    generatedMessage.value = buildMessage(selectedNumber);
+                }
+            }
 
-        if (isSafariFamily()) playKeepAwakeVideo();
+            /**
+             * Update Mode Toggle button styles (Preview vs Direct WhatsApp)
+             */
+            function updateModeUI() {
+                const activeClasses = ['bg-bhakti-saffron', 'text-white', 'shadow-sm'];
+                const inactiveClasses = ['bg-transparent', 'text-stone-600', 'hover:bg-amber-50'];
 
-        if (!navigator.wakeLock || !navigator.wakeLock.request) {
-          playKeepAwakeVideo();
-          return;
-        }
-        if (wakeLock || wakeLockPending) return;
+                if (sendMode === 'direct') {
+                    modeDirectBtn.classList.add(...activeClasses);
+                    modeDirectBtn.classList.remove(...inactiveClasses);
+                    modePreviewBtn.classList.remove(...activeClasses);
+                    modePreviewBtn.classList.add(...inactiveClasses);
+                } else {
+                    modePreviewBtn.classList.add(...activeClasses);
+                    modePreviewBtn.classList.remove(...inactiveClasses);
+                    modeDirectBtn.classList.remove(...activeClasses);
+                    modeDirectBtn.classList.add(...inactiveClasses);
+                }
+            }
 
-        wakeLockPending = true;
-        navigator.wakeLock.request("screen").then(function (lock) {
-          wakeLockPending = false;
-          if (!wantsAwake || document.visibilityState !== "visible") {
-            lock.release();
-            return;
-          }
-          if (!document.hasFocus() && !fromGesture) {
-            lock.release();
-            return;
-          }
-          wakeLock = lock;
-          lock.addEventListener("release", function () {
-            if (wakeLock === lock) wakeLock = null;
-            if (wantsAwake && pageIsActive()) scheduleWakeRetry();
-          });
-        }, function () {
-          wakeLockPending = false;
-          if (wantsAwake) playKeepAwakeVideo();
-        });
-      }
+            /**
+             * Show the sticky bottom action bar with the selected Adhyay message
+             */
+            function showActionBar(num) {
+                selectedNumber = num;
+                renderGrid();
+                selectedBadge.textContent = `अध्याय क्र. ${toMarathiDigits(num)} (${num})`;
+                generatedMessage.value = buildMessage(num);
+                actionBar.classList.remove('translate-y-full');
+                // Leave room to scroll the last rows above the action bar
+                mainContent.style.paddingBottom = `${actionBar.offsetHeight + 24}px`;
+            }
 
-      function releaseAwake() {
-        wantsAwake = false;
-        if (retryTimer) {
-          clearTimeout(retryTimer);
-          retryTimer = null;
-        }
-        if (videoResumeTimer) {
-          clearTimeout(videoResumeTimer);
-          videoResumeTimer = null;
-        }
-        pauseKeepAwakeVideo();
-        if (!wakeLock) return;
-        var current = wakeLock;
-        wakeLock = null;
-        var released = current.release();
-        if (released && released.catch) released.catch(function () {});
-      }
+            /**
+             * Hide the sticky bottom action bar
+             */
+            function hideActionBar() {
+                actionBar.classList.add('translate-y-full');
+                mainContent.style.paddingBottom = '';
+                if (selectedNumber !== null) {
+                    selectedNumber = null;
+                    renderGrid();
+                }
+            }
 
-      function keepAwake(fromGesture) {
-        wantsAwake = true;
-        if (releaseTimer) {
-          clearTimeout(releaseTimer);
-          releaseTimer = null;
-        }
-        holdWakeLock(!!fromGesture);
-      }
+            /**
+             * Handle tapping/clicking any Adhyay number from 1 to 100
+             */
+            function handleNumberSelect(num) {
+                const message = buildMessage(num);
+                if (sendMode === 'direct') {
+                    copyTextToClipboard(message);
+                    showToast(`अध्याय ${toMarathiDigits(num)} WhatsApp वर उघडत आहे...`);
+                    shareOnWhatsApp(message);
+                } else {
+                    showActionBar(num);
+                }
+            }
 
-      function scheduleRelease() {
-        if (releaseTimer) clearTimeout(releaseTimer);
-        releaseTimer = setTimeout(function () {
-          releaseTimer = null;
-          if (!pageIsActive()) releaseAwake();
-        }, 700);
-      }
+            /**
+             * Load saved template and preferences from localStorage
+             */
+            function loadState() {
+                try {
+                    const savedTemplate = localStorage.getItem(STORAGE_KEYS.TEMPLATE);
+                    const savedNumStyle = localStorage.getItem(STORAGE_KEYS.NUM_STYLE);
+                    const savedMode = localStorage.getItem(STORAGE_KEYS.MODE);
+                    // Discard sent marks saved by an earlier version of the app
+                    localStorage.removeItem('swami_parayan_v2_sent');
 
-      document.addEventListener("visibilitychange", function () {
-        if (document.visibilityState === "visible") keepAwake(false);
-        else releaseAwake();
-      });
-      window.addEventListener("focus", function () {
-        keepAwake(false);
-      });
-      window.addEventListener("blur", scheduleRelease);
-      window.addEventListener("pageshow", function () {
-        keepAwake(false);
-      });
-      window.addEventListener("pagehide", releaseAwake);
-      document.addEventListener("fullscreenchange", function () {
-        if (document.visibilityState === "visible") keepAwake(true);
-      });
-      document.addEventListener("webkitfullscreenchange", function () {
-        if (document.visibilityState === "visible") keepAwake(true);
-      });
-      document.addEventListener("pointerdown", function () {
-        keepAwake(true);
-      });
-      document.addEventListener("touchstart", function () {
-        keepAwake(true);
-      });
+                    if (savedTemplate && savedTemplate.trim()) {
+                        currentTemplate = savedTemplate;
+                    }
+                    if (savedNumStyle === 'en' || savedNumStyle === 'mr') {
+                        numeralStyle = savedNumStyle;
+                    }
+                    if (savedMode === 'preview' || savedMode === 'direct') {
+                        sendMode = savedMode;
+                    }
+                } catch (err) {
+                    console.warn('Could not read from localStorage:', err);
+                }
 
-      render();
-      setInterval(render, 1000);
+                updateTemplateUI();
+                updateModeUI();
+            }
 
-      document.onclick = enterFullscreen;
+            /**
+             * Render the 1–100 Adhyay grid, highlighting the number currently being previewed
+             */
+            function renderGrid() {
+                const fragment = document.createDocumentFragment();
 
-      window.onorientationchange = function () {
-        window.scrollTo(0, 1);
-      };
-      window.scrollTo(0, 1);
-      if (pageIsActive()) keepAwake(false);
-    })();
-  </script>
+                for (let i = 1; i <= 100; i++) {
+                    const isSelected = selectedNumber === i;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('aria-label', `अध्याय क्रमांक ${i}`);
+
+                    let stateClasses = 'bg-white border-bhakti-gold text-stone-800 hover:border-bhakti-saffron hover:bg-amber-50';
+                    if (isSelected) {
+                        stateClasses = 'bg-bhakti-saffron border-bhakti-kumkum text-white ring-2 ring-orange-300 shadow-md scale-[1.03]';
+                    }
+
+                    btn.className = `relative flex flex-col items-center justify-center py-3 px-1 rounded-2xl border-2 font-bold transition-all active:scale-95 select-none ${stateClasses}`;
+
+                    const marathiSpan = document.createElement('span');
+                    marathiSpan.className = 'text-xl sm:text-2xl leading-none font-extrabold';
+                    marathiSpan.textContent = toMarathiDigits(i);
+
+                    const englishSpan = document.createElement('span');
+                    englishSpan.className = `text-[11px] mt-1 font-semibold ${isSelected ? 'text-amber-100' : 'text-stone-400'}`;
+                    englishSpan.textContent = String(i);
+
+                    btn.appendChild(marathiSpan);
+                    btn.appendChild(englishSpan);
+
+                    btn.addEventListener('click', () => handleNumberSelect(i));
+                    fragment.appendChild(btn);
+                }
+
+                numberGrid.innerHTML = '';
+                numberGrid.appendChild(fragment);
+            }
+
+            // Template Editor Toggle
+            toggleTemplateBtn.addEventListener('click', () => {
+                const isHidden = templateEditorBody.classList.contains('hidden');
+                if (isHidden) {
+                    templateEditorBody.classList.remove('hidden');
+                    templateSummary.classList.add('hidden');
+                    templateBtnText.textContent = 'बंद करा';
+                } else {
+                    templateEditorBody.classList.add('hidden');
+                    templateSummary.classList.remove('hidden');
+                    templateBtnText.textContent = 'संदेश बदला';
+                }
+            });
+
+            // Sync quick name input with the template textarea
+            sevakariNameInput.addEventListener('input', () => {
+                const newName = sevakariNameInput.value;
+                const val = templateInput.value;
+                if (/स्वामी सेवेकरी नाव\s*:-\s*.*/.test(val)) {
+                    templateInput.value = val.replace(/स्वामी सेवेकरी नाव\s*:-\s*.*/, `स्वामी सेवेकरी नाव :- ${newName}`);
+                }
+            });
+
+            // Numeral style selection buttons
+            numStyleEnglish.addEventListener('click', () => {
+                numeralStyle = 'en';
+                try {
+                    localStorage.setItem(STORAGE_KEYS.NUM_STYLE, numeralStyle);
+                } catch (err) {
+                    console.warn(err);
+                }
+                updateTemplateUI();
+            });
+
+            numStyleMarathi.addEventListener('click', () => {
+                numeralStyle = 'mr';
+                try {
+                    localStorage.setItem(STORAGE_KEYS.NUM_STYLE, numeralStyle);
+                } catch (err) {
+                    console.warn(err);
+                }
+                updateTemplateUI();
+            });
+
+            // Save Template
+            saveTemplateBtn.addEventListener('click', () => {
+                const updated = templateInput.value.trim();
+                if (!updated) {
+                    showToast('कृपया संदेश रिकामा ठेवू नका.');
+                    return;
+                }
+                currentTemplate = updated;
+                try {
+                    localStorage.setItem(STORAGE_KEYS.TEMPLATE, currentTemplate);
+                } catch (err) {
+                    console.warn('Could not save template:', err);
+                }
+                updateTemplateUI();
+                templateEditorBody.classList.add('hidden');
+                templateSummary.classList.remove('hidden');
+                templateBtnText.textContent = 'संदेश बदला';
+                showToast('संदेश नमुना जतन झाला!');
+            });
+
+            // Reset Template to Default
+            resetTemplateBtn.addEventListener('click', () => {
+                currentTemplate = DEFAULT_TEMPLATE;
+                numeralStyle = 'en';
+                try {
+                    localStorage.removeItem(STORAGE_KEYS.TEMPLATE);
+                    localStorage.setItem(STORAGE_KEYS.NUM_STYLE, numeralStyle);
+                } catch (err) {
+                    console.warn(err);
+                }
+                updateTemplateUI();
+                showToast('मूळ संदेश परत आणला आहे.');
+            });
+
+            // Mode Toggle Handlers
+            modePreviewBtn.addEventListener('click', () => {
+                sendMode = 'preview';
+                try {
+                    localStorage.setItem(STORAGE_KEYS.MODE, sendMode);
+                } catch (err) {
+                    console.warn(err);
+                }
+                updateModeUI();
+            });
+
+            modeDirectBtn.addEventListener('click', () => {
+                sendMode = 'direct';
+                try {
+                    localStorage.setItem(STORAGE_KEYS.MODE, sendMode);
+                } catch (err) {
+                    console.warn(err);
+                }
+                updateModeUI();
+                hideActionBar();
+            });
+
+            // Action Bar Buttons
+            closeActionBarBtn.addEventListener('click', hideActionBar);
+
+            copyBtn.addEventListener('click', () => {
+                const msg = generatedMessage.value.trim();
+                if (!msg) return;
+                if (copyTextToClipboard(msg)) {
+                    showToast('संदेश कॉपी झाला!');
+                    hideActionBar();
+                } else {
+                    showToast('कॉपी करताना अडचण आली.');
+                }
+            });
+
+            whatsappBtn.addEventListener('click', () => {
+                const msg = generatedMessage.value.trim();
+                if (!msg) return;
+                shareOnWhatsApp(msg);
+                hideActionBar();
+            });
+
+            // Keyboard Escape support
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!installModal.classList.contains('hidden')) {
+                        installModal.classList.add('hidden');
+                    } else {
+                        hideActionBar();
+                    }
+                }
+            });
+
+            function hideInstallButtonIfStandalone() {
+                // Hide Install button if already running as an installed standalone app
+                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                if (isStandalone && installAppBtn) {
+                    installAppBtn.classList.add('hidden');
+                }
+            }
+
+            // Capture Android/Chrome native install prompt
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                if (installAppBtn) {
+                    installAppBtn.classList.remove('hidden');
+                }
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                if (installAppBtn) {
+                    installAppBtn.classList.add('hidden');
+                }
+                showToast('ॲप यशस्वीरित्या इन्स्टॉल झाले!');
+            });
+
+            if (installAppBtn) {
+                installAppBtn.addEventListener('click', async () => {
+                    if (deferredInstallPrompt) {
+                        deferredInstallPrompt.prompt();
+                        const { outcome } = await deferredInstallPrompt.userChoice;
+                        deferredInstallPrompt = null;
+                        if (outcome === 'accepted') {
+                            showToast('ॲप इन्स्टॉल होत आहे...');
+                        }
+                    } else {
+                        installModal.classList.remove('hidden');
+                    }
+                });
+            }
+
+            if (closeInstallModalBtn) {
+                closeInstallModalBtn.addEventListener('click', () => {
+                    installModal.classList.add('hidden');
+                });
+            }
+
+            if (installModal) {
+                installModal.addEventListener('click', (e) => {
+                    if (e.target === installModal) {
+                        installModal.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Initialize App
+            hideInstallButtonIfStandalone();
+            loadState();
+            renderGrid();
+        })();
+    </script>
 </body>
 </html>
